@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(schema = "todolist")
+@Table(schema = "todolist", name = "users")
 @Getter
 @Setter
 @NoArgsConstructor

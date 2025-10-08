@@ -3,6 +3,7 @@ package com.example.todolist.service;
 import com.example.todolist.controller.dto.request.UserRequestDTO;
 import com.example.todolist.controller.dto.response.UserResponseDTO;
 import com.example.todolist.model.User;
+import com.example.todolist.repository.TaskRepository;
 import com.example.todolist.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +13,10 @@ import java.util.List;
 public class UserService {
 
     private UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository  = userRepository;
+    }
 
     public UserResponseDTO create(UserRequestDTO request) {
         User user = new User(request.getName(), request.getEmail(), request.getPassword());
